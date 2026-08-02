@@ -1,6 +1,6 @@
-<h1 align="center">
+<h2 align="center">
 Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Autoregressive Image Generation
-</h1>
+</h2>
 
 <p align="center">
   <a href="https://scholar.google.com/citations?user=tyYxiXoAAAAJ">Jinhua Zhang</a><sup>*</sup>,
