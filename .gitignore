@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+
+# IDE and OS
+.DS_Store
+.idea/
+.vscode/
+
+# Download caches and model weights
+.cache/
+checkpoints/*
+!checkpoints/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# Reference statistics (downloaded separately)
+data/fid_stats/*
+!data/fid_stats/README.md
+
+# Generated artifacts
+outputs/*
+!outputs/.gitkeep
+results*/
+samples*/
+wandb/
+*.npz
+*.pkl
+*.log
+
