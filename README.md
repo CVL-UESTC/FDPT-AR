@@ -87,6 +87,42 @@ Replace `llamagen` with `titok`, `var`, or `gigatok` when needed.
 
 ---
 
+## 🤗 Post-trained Checkpoints
+
+Our FDPT-AR post-trained generator weights are available on
+[Hugging Face](https://huggingface.co/CVLUESTC/FDPT-AR).
+
+| Model | Post-trained checkpoint |
+| --- | --- |
+| LlamaGen-B | [`llamagen-b.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/llamagen-b.pt) |
+| TiTok-L-32 | [`titok-l32.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/titok-l32.pt) |
+| TiTok-B-64 | [`titok-b64.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/titok-b64.pt) |
+| GigaTok-S-S | [`gigatok-ss.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/gigatok-ss.pt) |
+| VAR-d16 | [`var-d16.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/var-d16.pt) |
+| VAR-d20 | [`var-d20.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/var-d20.pt) |
+| VAR-d24 | [`var-d24.pt`](https://huggingface.co/CVLUESTC/FDPT-AR/blob/main/var-d24.pt) |
+
+Download all released post-trained checkpoints:
+
+```bash
+hf download CVLUESTC/FDPT-AR \
+  --local-dir checkpoints/fdpt-ar
+```
+
+Download a single checkpoint:
+
+```bash
+hf download CVLUESTC/FDPT-AR \
+  llamagen-b.pt \
+  --local-dir checkpoints/fdpt-ar
+```
+
+These files contain the FDPT-AR post-trained generator weights. The corresponding
+pretrained tokenizer/VAE checkpoints and evaluation statistics can be downloaded
+using `scripts/download_assets.sh`.
+
+---
+
 ## 🔥 Training
 
 Only the model name, pretrained checkpoint directory, and per-GPU batch size
@@ -168,22 +204,6 @@ The evaluation results are saved to:
 
 ```text
 outputs/eval/<model>.json
-```
-
----
-
-## 📁 Output Structure
-
-```text
-outputs/
-├── init/
-│   └── <model>/          # Initialization images
-├── train/
-│   └── <model>/          # Post-training checkpoints
-├── samples/
-│   └── <model>/          # Generated images
-└── eval/
-    └── <model>.json      # FID and FDr6 results
 ```
 
 ---
