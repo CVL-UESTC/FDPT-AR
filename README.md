@@ -60,6 +60,156 @@ Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Auto
 
 ---
 
+## ⚙️ Environment
+
+We recommend using Python 3.10 and NVIDIA GPUs.
+
+```bash
+conda create -n fdpt-ar python=3.10 -y
+conda activate fdpt-ar
+pip install -r requirements.txt
+```
+
+Download all pretrained checkpoints and evaluation statistics:
+
+```bash
+bash scripts/download_assets.sh all
+```
+
+To download only one model family:
+
+```bash
+bash scripts/download_assets.sh llamagen
+bash scripts/download_assets.sh stats
+```
+
+Replace `llamagen` with `titok`, `var`, or `gigatok` when needed.
+
+---
+
+## 🔥 Training
+
+Only the model name, pretrained checkpoint directory, and per-GPU batch size
+need to be specified:
+
+```bash
+bash scripts/train.sh \
+  --model llamagen-b \
+  --ckpt-dir checkpoints/llamagen \
+  --bs 8
+```
+
+The script automatically generates the initialization images and saves the
+post-training checkpoints to:
+
+```text
+outputs/train/<model>/
+```
+
+Available models and their required checkpoint files are listed below.
+
+| Model | `--model` | Files in `--ckpt-dir` |
+| --- | --- | --- |
+| LlamaGen-B | `llamagen-b` | `c2i_B_256.pt`, `vq_ds16_c2i.pt` |
+| LlamaGen-L | `llamagen-l` | `c2i_L_256.pt`, `vq_ds16_c2i.pt` |
+| TiTok-L-32 | `titok-l32` | `generator_titok_l32.bin`, `tokenizer_titok_l32.bin` |
+| TiTok-B-64 | `titok-b64` | `generator_titok_b64.bin`, `tokenizer_titok_b64.bin` |
+| VAR-d16 | `var-d16` | `var_d16.pth`, `vae_ch160v4096z32.pth` |
+| VAR-d20 | `var-d20` | `var_d20.pth`, `vae_ch160v4096z32.pth` |
+| VAR-d24 | `var-d24` | `var_d24.pth`, `vae_ch160v4096z32.pth` |
+| GigaTok-B-L | `gigatok-bl` | `GPT_B256_e300_VQ_BL.pt`, `VQ_BL256_e200.pt` |
+
+The scripts automatically use all visible GPUs. To select specific GPUs, set
+`CUDA_VISIBLE_DEVICES` before running the command:
+
+```bash
+CUDA_VISIBLE_DEVICES=0,1 bash scripts/train.sh \
+  --model llamagen-b \
+  --ckpt-dir checkpoints/llamagen \
+  --bs 8
+```
+
+Here, `--bs` denotes the batch size on each GPU.
+
+---
+
+## 🖼️ Sampling
+
+Generate 50,000 images using the latest post-trained checkpoint:
+
+```bash
+bash scripts/sample.sh \
+  --model llamagen-b \
+  --ckpt-dir checkpoints/llamagen \
+  --bs 8
+```
+
+Generated images are saved to:
+
+```text
+outputs/samples/<model>/
+```
+
+Interrupted sampling jobs can be continued using the same command.
+
+---
+
+## 📊 Evaluation
+
+Compute FID and FDr6 for the generated images:
+
+```bash
+bash scripts/evaluate.sh \
+  --model llamagen-b \
+  --bs 16
+```
+
+The evaluation results are saved to:
+
+```text
+outputs/eval/<model>.json
+```
+
+---
+
+## 📁 Output Structure
+
+```text
+outputs/
+├── init/
+│   └── <model>/          # Initialization images
+├── train/
+│   └── <model>/          # Post-training checkpoints
+├── samples/
+│   └── <model>/          # Generated images
+└── eval/
+    └── <model>.json      # FID and FDr6 results
+```
+
+---
+
+## 🤝 Acknowledgements
+
+This repository is built upon the following excellent projects:
+
+- [LlamaGen](https://github.com/FoundationVision/LlamaGen)
+- [TiTok/1D-Tokenizer](https://github.com/bytedance/1d-tokenizer)
+- [VAR](https://github.com/FoundationVision/VAR)
+- [GigaTok](https://github.com/SilentView/GigaTok)
+- [FD-Loss](https://github.com/Jiawei-Yang/FD-Loss)
+
+We sincerely thank the authors for their outstanding work.
+
+---
+
+## 📄 License
+
+FDPT-AR-specific modifications are released under the Apache-2.0 License.
+Upstream-derived files retain their original licenses. See
+[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) for details.
+
+---
+
 ## 📩 Contact
 
 For questions or collaborations, please contact
