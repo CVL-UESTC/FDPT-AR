@@ -177,7 +177,9 @@ Generated images are saved to:
 outputs/samples/<model>/
 ```
 
-Interrupted sampling jobs can be continued using the same command.
+The script uses the latest checkpoint in `outputs/train/<model>/`. If no local
+checkpoint is found, it automatically loads
+`checkpoints/fdpt-ar/<model>.pt`.
 
 ---
 
