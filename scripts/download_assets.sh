@@ -34,7 +34,7 @@ download_var() {
 download_gigatok() {
   mkdir -p "${ROOT_DIR}/checkpoints/gigatok"
   hf download YuuTennYi/GigaTok \
-    VQ_BL256_e200.pt GPT_B256_e300_VQ_BL.pt \
+    VQ_SS256_e100.pt GPT_B256_e300_VQ_SS.pt \
     --local-dir "${ROOT_DIR}/checkpoints/gigatok"
 }
 
@@ -47,6 +47,13 @@ download_stats() {
     cd "${ROOT_DIR}"
     python scripts/extract_reference_stats.py
   )
+}
+
+download_released() {
+  mkdir -p "${ROOT_DIR}/checkpoints/fdpt-ar"
+  hf download CVLUESTC/FDPT-AR \
+    --include "*.pt" \
+    --local-dir "${ROOT_DIR}/checkpoints/fdpt-ar"
 }
 
 case "${TARGET,,}" in
@@ -62,11 +69,11 @@ case "${TARGET,,}" in
   var) download_var ;;
   gigatok) download_gigatok ;;
   stats) download_stats ;;
+  released) download_released ;;
   *)
-    echo "Usage: $0 {all|llamagen|titok|var|gigatok|stats}" >&2
+    echo "Usage: $0 {all|llamagen|titok|var|gigatok|stats|released}" >&2
     exit 2
     ;;
 esac
 
 echo "Finished downloading ${TARGET}."
-
