@@ -27,8 +27,8 @@ MODEL_FILES = {
         "checkpoints/var/var_d24.pth",
     ],
     "gigatok": [
-        "checkpoints/gigatok/VQ_BL256_e200.pt",
-        "checkpoints/gigatok/GPT_B256_e300_VQ_BL.pt",
+        "checkpoints/gigatok/VQ_SS256_e100.pt",
+        "checkpoints/gigatok/GPT_B256_e300_VQ_SS.pt",
     ],
 }
 
