@@ -79,18 +79,26 @@ configure_model() {
       GENERATOR_FILE="var_d${DEPTH}.pth"
       TOKENIZER_FILE="vae_ch160v4096z32.pth"
       ;;
-    gigatok-bl)
+    gigatok-ss)
       FAMILY="gigatok"
       FAMILY_DIR="GigaTok"
       TRAIN_VARIANT=""
       ARCH="GPT-B"
-      GENERATOR_FILE="GPT_B256_e300_VQ_BL.pt"
-      TOKENIZER_FILE="VQ_BL256_e200.pt"
-      CONFIG_FILE="configs/vq/VQ_BL256.yaml"
+      GENERATOR_FILE="GPT_B256_e300_VQ_SS.pt"
+      TOKENIZER_FILE="VQ_SS256_e100.pt"
+      CONFIG_FILE="configs/vq/VQ_SS256.yaml"
       ;;
     *)
-      die "Unknown model '${MODEL}'. Choose llamagen-b, llamagen-l, titok-l32, titok-b64, var-d16, var-d20, var-d24, or gigatok-bl."
+      die "Unknown model '${MODEL}'. Choose llamagen-b, llamagen-l, titok-l32, titok-b64, var-d16, var-d20, var-d24, or gigatok-ss."
       ;;
+  esac
+}
+
+configure_pythonpath() {
+  local family_root="${ROOT_DIR}/${FAMILY_DIR}"
+  case ":${PYTHONPATH:-}:" in
+    *":${family_root}:"*) ;;
+    *) export PYTHONPATH="${family_root}${PYTHONPATH:+:${PYTHONPATH}}" ;;
   esac
 }
 
@@ -133,6 +141,7 @@ parse_run_args() {
 
   CKPT_DIR="$(cd "${CKPT_DIR}" && pwd)"
   configure_model
+  configure_pythonpath
   detect_nproc
   NUM_SAMPLES="${NUM_SAMPLES:-50000}"
   is_positive_integer "${NUM_SAMPLES}" || die "NUM_SAMPLES must be a positive integer."
@@ -167,6 +176,7 @@ parse_eval_args() {
   [[ -n "${MODEL}" ]] || die "Missing --model."
   is_positive_integer "${BS}" || die "--bs must be a positive integer."
   configure_model
+  configure_pythonpath
   detect_nproc
   NUM_SAMPLES="${NUM_SAMPLES:-50000}"
   is_positive_integer "${NUM_SAMPLES}" || die "NUM_SAMPLES must be a positive integer."
