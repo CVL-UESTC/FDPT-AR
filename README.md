@@ -226,6 +226,7 @@ If you find this work useful, please consider citing:
   journal={arXiv preprint arXiv:2608.00562},
   year={2026}
 }
+```
 
 ---
 
