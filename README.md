@@ -19,8 +19,8 @@ Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Auto
 </p>
 
 <p align="center">
-  <a href="https://arxiv.org/abs/2505.12742v3">
-    <img src="https://img.shields.io/badge/arXiv-2505.12742-b31b1b.svg" alt="arXiv">
+  <a href="https://arxiv.org/abs/2608.00562">
+    <img src="https://img.shields.io/badge/arXiv-2608.00562-b31b1b.svg" alt="arXiv">
   </a>
   <a href="https://github.com/CVL-UESTC/FDPT-AR">
     <img src="https://img.shields.io/github/stars/CVL-UESTC/FDPT-AR?style=social" alt="GitHub stars">
