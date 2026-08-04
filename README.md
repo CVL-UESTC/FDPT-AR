@@ -103,8 +103,7 @@ Our FDPT-AR post-trained generator weights are available on
 Download all released post-trained checkpoints:
 
 ```bash
-hf download CVLUESTC/FDPT-AR \
-  --local-dir checkpoints/fdpt-ar
+bash scripts/download_assets.sh released
 ```
 
 Download a single checkpoint:
@@ -148,7 +147,7 @@ Available models and their required checkpoint files are listed below.
 | VAR-d16 | `var-d16` | `var_d16.pth`, `vae_ch160v4096z32.pth` |
 | VAR-d20 | `var-d20` | `var_d20.pth`, `vae_ch160v4096z32.pth` |
 | VAR-d24 | `var-d24` | `var_d24.pth`, `vae_ch160v4096z32.pth` |
-| GigaTok-B-L | `gigatok-bl` | `GPT_B256_e300_VQ_BL.pt`, `VQ_BL256_e200.pt` |
+| GigaTok-S-S | `gigatok-ss` | `GPT_B256_e300_VQ_SS.pt`, `VQ_SS256_e100.pt` |
 
 To select specific GPUs, set `CUDA_VISIBLE_DEVICES` before running the command:
 
@@ -163,7 +162,7 @@ CUDA_VISIBLE_DEVICES=0,1 bash scripts/train.sh \
 
 ## 🖼️ Sampling
 
-Generate 50,000 images using the latest post-trained checkpoint:
+Generate 50,000 images using a locally trained or released post-trained checkpoint:
 
 ```bash
 bash scripts/sample.sh \
