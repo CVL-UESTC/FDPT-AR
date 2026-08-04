@@ -20,7 +20,7 @@ Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Auto
 
 <p align="center">
   <a href="https://arxiv.org/abs/2608.00562">
-    <img src="https://img.shields.io/badge/arXiv-2508.00562-b31b1b.svg" alt="arXiv">
+    <img src="https://img.shields.io/badge/arXiv-2608.00562-b31b1b.svg" alt="arXiv">
   </a>
   <a href="https://github.com/CVL-UESTC/FDPT-AR">
     <img src="https://img.shields.io/github/stars/CVL-UESTC/FDPT-AR?style=social" alt="GitHub stars">
@@ -212,6 +212,20 @@ This repository is built upon the following excellent projects:
 - [FD-Loss](https://github.com/Jiawei-Yang/FD-Loss)
 
 We sincerely thank the authors for their outstanding work.
+
+---
+
+## 📝 Citation
+
+If you find this work useful, please consider citing:
+
+```bibtex
+@article{zhang2026beyond,
+  title={Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Autoregressive Image Generation},
+  author={Zhang, Jinhua and Lin, Yisong and Long, Wei and Gu, Shuhang},
+  journal={arXiv preprint arXiv:2608.00562},
+  year={2026}
+}
 
 ---
 
