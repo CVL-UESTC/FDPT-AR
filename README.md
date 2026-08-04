@@ -220,11 +220,14 @@ We sincerely thank the authors for their outstanding work.
 If you find this work useful, please consider citing:
 
 ```bibtex
-@article{zhang2026beyond,
-  title={Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Autoregressive Image Generation},
-  author={Zhang, Jinhua and Lin, Yisong and Long, Wei and Gu, Shuhang},
-  journal={arXiv preprint arXiv:2608.00562},
-  year={2026}
+@misc{zhang2026tokenlevelcrossentropyfrechetdistributional,
+  title={Beyond Token-Level Cross-Entropy: Fr\'echet Distributional Post-Training for Autoregressive Image Generation},
+  author={Jinhua Zhang and Yisong Lin and Wei Long and Shuhang Gu},
+  year={2026},
+  eprint={2608.00562},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2608.00562}
 }
 ```
 
