@@ -5,8 +5,8 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 NGPU="${NGPU:-2}"
 BATCH_PER_GPU="${BATCH_PER_GPU:-8}"
 CKPT_DIR="${CKPT_DIR:-${ROOT_DIR}/checkpoints/gigatok}"
-INIT_DIR="${INIT_DIR:-${ROOT_DIR}/outputs/init/gigatok_bl}"
-RESULTS_DIR="${RESULTS_DIR:-${ROOT_DIR}/outputs/train/gigatok_bl}"
+INIT_DIR="${INIT_DIR:-${ROOT_DIR}/outputs/init/gigatok-ss}"
+RESULTS_DIR="${RESULTS_DIR:-${ROOT_DIR}/outputs/train/gigatok-ss}"
 RESUME_ARGS=()
 INIT_ARGS=()
 if [[ -n "${RESUME:-}" ]]; then
@@ -19,9 +19,9 @@ cd "${ROOT_DIR}/GigaTok"
 torchrun --standalone --nproc_per_node="${NGPU}" \
   autoregressive/train/train_c2i_fd.py \
   --gpt-model GPT-B \
-  --gpt-ckpt "${CKPT_DIR}/GPT_B256_e300_VQ_BL.pt" \
-  --vq-ckpt "${CKPT_DIR}/VQ_BL256_e200.pt" \
-  --tok-config configs/vq/VQ_BL256.yaml \
+  --gpt-ckpt "${CKPT_DIR}/GPT_B256_e300_VQ_SS.pt" \
+  --vq-ckpt "${CKPT_DIR}/VQ_SS256_e100.pt" \
+  --tok-config configs/vq/VQ_SS256.yaml \
   --image-size 256 --cfg-scale 2.0 --cfg-schedule constant \
   --temperature 1.0 --sample-top-k 0 --top-p 1.0 \
   --fd-stats-path "${ROOT_DIR}/data/fid_stats/guided_diffusion_stats.npz" \
