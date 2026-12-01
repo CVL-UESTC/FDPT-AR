@@ -1,5 +1,5 @@
 <h2 align="center">
-Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Autoregressive Image Generation
+Beyond Token-Level Cross-Entropy: Fréchet Distributional Post-Training for Autoregressive Image Generation (AAAI 2027)
 </h2>
 
 <p align="center">
